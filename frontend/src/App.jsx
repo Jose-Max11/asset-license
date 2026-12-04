@@ -118,7 +118,7 @@ function App() {
         }
 
         if (page === "requests") {
-            return (
+            return (  
                 <RequestsManagement
                     user={user}
                     onLogout={handleLogout}
@@ -149,3 +149,4 @@ function App() {
 }
 
 export default App;
+

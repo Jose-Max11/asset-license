@@ -1,15 +1,20 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap');
+
+
 /* FONT AND COMMON STYLES */
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    max-width: none;
+    width: 100%;
 }
 
 body {
     background: #FFF5F7;
-    font-family: "Papyrus", fantasy;
+    font-family: "Jost", sans-serif;
     color: #C2185B;
 }
 
