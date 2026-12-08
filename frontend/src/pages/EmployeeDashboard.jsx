@@ -39,11 +39,10 @@ function EmployeeDashboard({ user, onLogout }) {
             }
 
             const endpoints = [
-                "http://localhost:5000/api/dashboard/employee",
-                "http://localhost:5000/api/employees/my-assets",
-                "http://localhost:5000/api/employees/my-licenses",
-                "http://localhost:5000/api/requests/my",
-                "http://localhost:5000/api/asset-reports/my"
+`${import.meta.env.VITE_API_URL}/api/dashboard/employee`,                `${import.meta.env.VITE_API_URL}/api/employees/my-assets`,
+                `${import.meta.env.VITE_API_URL}/api/employees/my-licenses`,
+                `${import.meta.env.VITE_API_URL}/api/requests/my`,
+                `${import.meta.env.VITE_API_URL}/api/asset-reports/my`
             ];
 
             const responses = await Promise.all(
@@ -91,7 +90,7 @@ function EmployeeDashboard({ user, onLogout }) {
             setReportsLoading(true);
 
             const response = await fetch(
-                "http://localhost:5000/api/asset-reports/my",
+                `${import.meta.env.VITE_API_URL}/api/asset-reports/my`,
                 { headers }
             );
 
@@ -127,7 +126,7 @@ function EmployeeDashboard({ user, onLogout }) {
             setSubmitting(true);
 
             const response = await fetch(
-                "http://localhost:5000/api/requests",
+                `${import.meta.env.VITE_API_URL}/api/requests`,
                 {
                     method: "POST",
                     headers: {
@@ -176,7 +175,7 @@ function EmployeeDashboard({ user, onLogout }) {
             setReportSubmitting(true);
 
             const response = await fetch(
-                "http://localhost:5000/api/asset-reports",
+                `${import.meta.env.VITE_API_URL}/api/asset-reports`,
                 {
                     method: "POST",
                     headers: {

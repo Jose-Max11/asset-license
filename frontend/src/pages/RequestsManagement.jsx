@@ -24,8 +24,7 @@ function RequestsManagement({ user, onLogout, onNavigate }) {
             setError("");
 
             const response = await fetch(
-                "http://localhost:5000/api/requests",
-                {
+`${import.meta.env.VITE_API_URL}/api/requests`,                {
                     headers: {
                         Authorization: `Bearer ${getToken()}`
                     }
@@ -82,7 +81,7 @@ function RequestsManagement({ user, onLogout, onNavigate }) {
             setError("");
 
             const response = await fetch(
-                `http://localhost:5000/api/requests/${id}/review`,
+                `${import.meta.env.VITE_API_URL}/api/requests/${id}/review`,
                 {
                     method: "PATCH",
                     headers: {

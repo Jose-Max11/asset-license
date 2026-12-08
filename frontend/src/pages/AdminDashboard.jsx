@@ -63,8 +63,7 @@ function AdminDashboard({ user, onLogout, onNavigate }) {
             }
 
             const response = await fetch(
-                "http://localhost:5000/api/assets",
-                {
+`${import.meta.env.VITE_API_URL}/api/assets`,                {
                     headers: {
                         Authorization: `Bearer ${token}`
                     }
@@ -96,14 +95,13 @@ function AdminDashboard({ user, onLogout, onNavigate }) {
             }
 
             const [employeeResponse, historyResponse] = await Promise.all([
-                fetch("http://localhost:5000/api/employees/all", {
+                fetch(`${import.meta.env.VITE_API_URL}/api/employees/all`, {
                     headers: {
                         Authorization: `Bearer ${token}`
                     }
                 }),
 
-                fetch("http://localhost:5000/api/asset-assignments/history", {
-                    headers: {
+fetch(`${import.meta.env.VITE_API_URL}/api/asset-assignments/history`, {                    headers: {
                         Authorization: `Bearer ${token}`
                     }
                 })
@@ -138,7 +136,7 @@ function AdminDashboard({ user, onLogout, onNavigate }) {
             setReportsLoading(true);
 
             const response = await fetch(
-                "http://localhost:5000/api/asset-reports",
+                `${import.meta.env.VITE_API_URL}/api/asset-reports`,
                 {
                     headers: {
                         Authorization: `Bearer ${getToken()}`
@@ -202,8 +200,8 @@ function AdminDashboard({ user, onLogout, onNavigate }) {
             }
 
             const url = editingId
-                ? `http://localhost:5000/api/assets/${editingId}`
-                : "http://localhost:5000/api/assets";
+                ? `${import.meta.env.VITE_API_URL}/api/assets/${editingId}`
+                : `${import.meta.env.VITE_API_URL}/api/assets`;
 
             const response = await fetch(url, {
                 method: editingId ? "PUT" : "POST",
@@ -293,7 +291,7 @@ function AdminDashboard({ user, onLogout, onNavigate }) {
             setAssigning(true);
 
             const response = await fetch(
-                "http://localhost:5000/api/asset-assignments/assign",
+                `${import.meta.env.VITE_API_URL}/api/asset-assignments/assign`,
                 {
                     method: "POST",
                     headers: {
@@ -342,8 +340,7 @@ function AdminDashboard({ user, onLogout, onNavigate }) {
             setMessage("");
 
             const response = await fetch(
-                `http://localhost:5000/api/asset-assignments/return/${assignmentId}`,
-                {
+`${import.meta.env.VITE_API_URL}/api/asset-assignments/return/${assignmentId}`,                {
                     method: "PATCH",
                     headers: {
                         Authorization: `Bearer ${getToken()}`
@@ -387,8 +384,7 @@ function AdminDashboard({ user, onLogout, onNavigate }) {
             setReviewingReportId(reportId);
 
             const response = await fetch(
-                `http://localhost:5000/api/asset-reports/${reportId}/review`,
-                {
+`${import.meta.env.VITE_API_URL}/api/asset-reports/${reportId}/review`,                {
                     method: "PATCH",
                     headers: {
                         "Content-Type": "application/json",
@@ -430,8 +426,7 @@ function AdminDashboard({ user, onLogout, onNavigate }) {
             setError("");
 
             const response = await fetch(
-                `http://localhost:5000/api/asset-assignments/asset/${assetId}`,
-                {
+`${import.meta.env.VITE_API_URL}/api/asset-assignments/asset/${assetId}`,                {
                     headers: {
                         Authorization: `Bearer ${getToken()}`
                     }

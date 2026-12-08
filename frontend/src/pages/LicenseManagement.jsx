@@ -40,10 +40,9 @@ function LicenseManagement() {
     const fetchData = async () => {
         try {
             const endpoints = [
-                "http://localhost:5000/api/licenses",
-                "http://localhost:5000/api/employees/all",
-                "http://localhost:5000/api/license-assignments/history"
-            ];
+`${import.meta.env.VITE_API_URL}/api/licenses`, 
+`${import.meta.env.VITE_API_URL}/api/employees/all`,        
+`${import.meta.env.VITE_API_URL}/api/license-assignments`            ];
 
             const responses = await Promise.all(
                 endpoints.map(url => fetch(url, { headers }))
@@ -107,8 +106,8 @@ function LicenseManagement() {
             setSaving(true);
 
             const url = editingId
-                ? `http://localhost:5000/api/licenses/${editingId}`
-                : "http://localhost:5000/api/licenses";
+    ? `${import.meta.env.VITE_API_URL}/api/licenses/${editingId}`
+    : `${import.meta.env.VITE_API_URL}/api/licenses`;
 
             const response = await fetch(url, {
                 method: editingId ? "PUT" : "POST",
@@ -167,8 +166,7 @@ function LicenseManagement() {
             setMessage("");
 
             const response = await fetch(
-                `http://localhost:5000/api/licenses/${id}`,
-                {
+`${import.meta.env.VITE_API_URL}/api/licenses/${id}`,                {
                     method: "DELETE",
                     headers
                 }
@@ -201,7 +199,7 @@ function LicenseManagement() {
 
         try {
             const response = await fetch(
-                "http://localhost:5000/api/license-assignments/assign",
+                `${import.meta.env.VITE_API_URL}/api/license-assignments/assign`,
                 {
                     method: "POST",
                     headers,
@@ -236,7 +234,7 @@ function LicenseManagement() {
 
         try {
             const response = await fetch(
-                `http://localhost:5000/api/license-assignments/release/${assignmentId}`,
+                `${import.meta.env.VITE_API_URL}/api/license-assignments/release/${assignmentId}`,
                 {
                     method: "PATCH",
                     headers

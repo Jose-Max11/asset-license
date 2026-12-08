@@ -36,8 +36,7 @@ function ManageAssets() {
             }
 
             const response = await fetch(
-                "http://localhost:5000/api/assets",
-                {
+`${import.meta.env.VITE_API_URL}/api/assets`,                {
                     headers: {
                         Authorization: `Bearer ${token}`
                     }
@@ -94,8 +93,8 @@ function ManageAssets() {
             };
 
             const url = editingId
-                ? `http://localhost:5000/api/assets/${editingId}`
-                : "http://localhost:5000/api/assets";
+                ? `${import.meta.env.VITE_API_URL}/api/assets/${editingId}`
+                : `${import.meta.env.VITE_API_URL}/api/assets`;
 
             const response = await fetch(url, {
                 method: editingId ? "PUT" : "POST",
@@ -165,7 +164,7 @@ function ManageAssets() {
 
         try {
             const response = await fetch(
-                `http://localhost:5000/api/assets/${id}/retire`,
+                `${import.meta.env.VITE_API_URL}/api/assets/${id}/retire`,
                 {
                     method: "PATCH",
                     headers: {
